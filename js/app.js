@@ -2537,8 +2537,11 @@
     const viewTop = phoneKeyboardLayout()
       ? (parseFloat(getComputedStyle(tools).top) || 0) + tools.offsetHeight + 8
       : (vv ? vv.offsetTop : 0) + tools.getBoundingClientRect().height + 8;
+    // iPhones float a bar (up, down, done) over the bottom of what the page
+    // reports as visible, above the keyboard, so leave more room there.
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const viewBottom = phoneKeyboardLayout()
-      ? visibleBottom - 64
+      ? visibleBottom - (ios ? 120 : 64)
       : Math.min(visibleBottom - $('#clue-bar').getBoundingClientRect().height, $('#clue-bar').getBoundingClientRect().top) - 12;
     followHorizontally(el);
     const rect = el.getBoundingClientRect();
