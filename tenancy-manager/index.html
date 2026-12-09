@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tenancy Manager</title>
+<meta name="claude:search" content="Tenancy Manager is a property management workspace for a residential landlord: tenants, properties and units, a monthly general ledger of rent in advance plus municipal recoveries less rates, payments, a deposit tracker, maintenance and reports. It uses a black sidebar, white workspace and red accents, with KPI cards, a billed-versus-collected chart and ruled ledger tables. Similar to rental property accounting and landlord software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#dashboard" aria-label="Tenancy Manager home">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span>
+      <span><b>Tenancy Manager</b><small id="coname">Portfolio books</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#dashboard" data-r="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <span class="navh">Portfolio</span>
+      <a href="#properties" data-r="properties"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg>Properties</a>
+      <a href="#tenants" data-r="tenants"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>Tenants &amp; leases</a>
+      <a href="#maintenance" data-r="maintenance"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a2 2 0 0 0 2.8 2.8l5.7-5.7a4 4 0 0 0 5-5.3l-2.5 2.5-2.3-.5-.5-2.3z"/></svg>Maintenance<span class="cnt" id="cntM"></span></a>
+      <span class="navh">Money</span>
+      <a href="#ledger" data-r="ledger"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>General ledger</a>
+      <a href="#municipal" data-r="municipal"><svg viewBox="0 0 24 24"><path d="M12 3v3M4 9h16M6 9v9M10 9v9M14 9v9M18 9v9M3 21h18M5 6h14"/></svg>Municipal bills</a>
+      <a href="#payments" data-r="payments"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Payments</a>
+      <a href="#deposits" data-r="deposits"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Deposit tracker</a>
+      <a href="#reports" data-r="reports"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a>
+      <a href="#setup" data-r="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Setup</a>
+    </nav>
+    <p class="sidefoot">Sample portfolio loaded. Your changes save in this browser. Reset or start empty in Setup.</p>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <h1 id="ptitle">Dashboard</h1>
+      <div class="srch">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search tenants, properties, references" autocomplete="off" aria-label="Search">
+        <div class="qres" id="qres" hidden></div>
+      </div>
+      <div style="position:relative">
+        <button class="btn pri" id="newbtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
+        <div class="menu" id="newmenu" hidden>
+          <button data-act="newPayment">Record a payment</button>
+          <button data-act="newTenant">New tenant &amp; lease</button>
+          <button data-act="newBill">Capture municipal bill</button>
+          <button data-act="newAdj">Charge or credit a tenant</button>
+          <button data-act="newProperty">Add a property</button>
+          <button data-act="newTicket">Log maintenance</button>
+        </div>
+      </div>
+    </header>
+    <main id="view" aria-live="polite"></main>
+  </div>
+</div>
+
+<div class="ov" id="dov" hidden><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Tenant account"></aside></div>
+<div class="ov" id="mov" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
